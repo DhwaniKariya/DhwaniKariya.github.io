@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dhwani Kariya</title>
+<meta name="description" content="Dhwani Kariya, AI engineer in Dublin (Stamp 1G). Ex-SAP Labs, MSc AI for Business with First Class Honours, co-founder of MedTrix. Projects, experience and CV.">
+<meta property="og:title" content="Dhwani Kariya: AI that knows when to ask a human">
+<meta property="og:description" content="Ex-SAP Labs · MSc AI (First Class Honours) · Dublin, Stamp 1G. Play the human-in-the-loop demo, then see the work.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://dhwanikariya.github.io/assets/tiersense.webp">
+<meta name="theme-color" content="#f3efe6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2314121a'/%3E%3Ccircle cx='22' cy='38' r='7' fill='%23f3efe6'/%3E%3Ccircle cx='44' cy='22' r='9' fill='%23ff3b6b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Concept: "The human in the loop". The thesis idea is the thread through all the work.
+   Ink dots = decided by the model. Hot pink = handed to a person. Pink only ever means "a human". */
+:root{
+  --bg:#f3efe6;--card:#fbf8f1;--ink:#14121a;--soft:#5e5866;--faint:#8b8592;--rule:#dcd4c4;
+  --hot:#e8265a;--hot-soft:#ffd9e2;--ok:#1f7a55;--shadow:0 1px 0 rgba(20,18,26,.04),0 18px 40px -24px rgba(20,18,26,.35);
+  --serif:"Fraunces",Georgia,serif;--sans:Inter,system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f0e13;--card:#17151d;--ink:#f1ece2;--soft:#aaa3b2;--faint:#7a7482;--rule:#2b2833;
+  --hot:#ff4d7d;--hot-soft:#3a1424;--ok:#4cc38a;--shadow:0 1px 0 rgba(0,0,0,.2),0 18px 40px -24px rgba(0,0,0,.8);
+}}
+:root[data-theme="dark"]{
+  --bg:#0f0e13;--card:#17151d;--ink:#f1ece2;--soft:#aaa3b2;--faint:#7a7482;--rule:#2b2833;
+  --hot:#ff4d7d;--hot-soft:#3a1424;--ok:#4cc38a;--shadow:0 1px 0 rgba(0,0,0,.2),0 18px 40px -24px rgba(0,0,0,.8);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--sans);overflow-x:clip;transition:background .3s,color .3s}
+::selection{background:var(--hot);color:#fff}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(4vw,16px)}
+.mono{font-size:13px;font-weight:600;color:var(--faint)}
+.hot{color:var(--hot)}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:8px;z-index:200}
+.skip:focus{left:8px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
+nav.scrolled{border-bottom-color:var(--rule)}
+nav .wrap{display:flex;align-items:center;gap:16px;height:64px}
+.mark{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--serif);font-weight:600;font-size:19px;letter-spacing:-.01em;margin-right:auto}
+.mark svg{flex:none}
+nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0}
+nav ul a{text-decoration:none;font-size:14.5px;font-weight:500;color:var(--soft);transition:color .2s}
+nav ul a:hover{color:var(--ink)}
+.iconbtn{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid var(--rule);background:transparent;color:var(--ink);cursor:pointer}
+.iconbtn:hover{border-color:var(--ink)}
+.navcta{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;font-size:14px}
+.navcta:hover{background:var(--hot);color:#fff}
+@media(max-width:860px){nav .wrap{flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:4px;row-gap:2px}nav ul{order:9;width:100%;gap:22px;overflow-x:auto;scrollbar-width:none;padding:2px 0 6px}nav ul::-webkit-scrollbar{display:none}nav ul a{display:inline-block;padding:6px 0;white-space:nowrap}html{scroll-padding-top:110px}}
+@media(max-width:420px){.navcta span{display:none}.navcta{padding:0 12px}}
+
+/* hero */
+.hero{padding:clamp(40px,7vw,96px) 0 0}
+.avail{display:inline-flex;align-items:center;gap:10px;padding:6px 14px 6px 10px;border:1px solid var(--rule);border-radius:999px;font-size:13.5px;color:var(--soft);background:var(--card)}
+.pulse{width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 color-mix(in srgb,var(--ok) 60%,transparent);animation:pulse 2.2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}
+h1{font-family:var(--serif);font-weight:380;font-size:clamp(44px,8.4vw,118px);line-height:.98;letter-spacing:-.035em;margin:22px 0 0;font-variation-settings:"opsz" 144}
+h1 em{font-style:normal;font-weight:inherit;color:var(--hot);position:relative;white-space:nowrap}
+h1 .w{display:inline-block;opacity:0;transform:translateY(.35em);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+.underline{position:absolute;left:0;right:0;bottom:-.08em;width:100%;height:.22em;overflow:visible}
+.underline path{stroke:var(--hot);stroke-width:3;fill:none;stroke-linecap:round;stroke-dasharray:600;stroke-dashoffset:600;animation:draw 1.4s 1.3s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.herogrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px 64px;margin-top:clamp(28px,4vw,48px);align-items:end}
+@media(max-width:860px){.herogrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){h1 em{white-space:normal}.underline{display:none}}
+.role{font-size:clamp(16px,1.4vw,18px);color:var(--soft);margin:20px 0 0;font-weight:500}
+.role b{color:var(--ink);font-weight:600}
+.meta a{color:var(--soft);font-weight:600;text-decoration:none}
+.meta a:hover{color:var(--hot)}
+.aqbar{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3.8em;gap:12px;align-items:center;margin:14px 0;font-size:14px}
+.aqbar .track{height:34px;background:var(--bg);border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+.aqbar .fill{height:100%;width:0;background:var(--faint);border-radius:7px;transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+.aqbar.hi .fill{background:var(--hot)}
+.in .aqbar .fill{width:var(--w)}
+.aqbar b{font-family:var(--serif);font-size:22px;font-weight:600;text-align:right}
+@media(prefers-reduced-motion:reduce){.aqbar .fill{transition:none}}
+.lede{font-size:clamp(17px,1.6vw,19.5px);line-height:1.6;margin:0;max-width:60ch}
+.lede b{font-weight:600}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:1.5px solid var(--ink);text-decoration:none;font-weight:600;font-size:15px;background:transparent;color:var(--ink);cursor:pointer;font-family:inherit;transition:transform .2s,background .2s,color .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.main{background:var(--ink);color:var(--bg)}
+.btn.main:hover{background:var(--hot);border-color:var(--hot);color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--soft);font-size:14px;margin-top:16px}
+.meta span{display:inline-flex;align-items:center;gap:6px}
+
+/* the loop */
+.loop{margin-top:clamp(40px,6vw,72px);border:1px solid var(--rule);border-radius:24px;background:var(--card);box-shadow:var(--shadow);overflow:hidden}
+.loophead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;padding:18px 22px;border-bottom:1px solid var(--rule)}
+.loophead h2{font-family:var(--serif);font-weight:500;font-size:22px;margin:0;letter-spacing:-.01em}
+.loophead h2 i{color:var(--hot)}
+.seg{display:inline-flex;padding:4px;border-radius:999px;background:var(--bg);border:1px solid var(--rule)}
+.seg button{border:0;background:transparent;color:var(--soft);font:600 13.5px var(--sans);padding:8px 14px;border-radius:999px;cursor:pointer;min-height:36px}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.loopbody{display:grid;grid-template-columns:minmax(0,1fr) 320px}
+.stage{position:relative;height:340px;border-right:1px solid var(--rule)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.queue{padding:18px;display:flex;flex-direction:column;gap:10px;background:color-mix(in srgb,var(--hot-soft) 35%,var(--card))}
+.queue h3{margin:0;font:600 14px var(--sans);display:flex;justify-content:space-between;align-items:center}
+.qcount{font-family:var(--mono);font-size:12px;background:var(--hot);color:#fff;border-radius:999px;padding:2px 9px}
+.qlist{display:flex;flex-direction:column;gap:8px;min-height:208px}
+.qempty{color:var(--faint);font-size:14px;padding:18px 0;text-align:center;border:1.5px dashed var(--rule);border-radius:14px}
+.case{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:10px 12px;display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;animation:slidein .35s ease}
+@keyframes slidein{from{opacity:0;transform:translateX(12px)}}
+.case .amt{font-family:var(--serif);font-size:20px;font-weight:600;letter-spacing:-.01em}
+.case .info{grid-column:1;font-size:12.5px;color:var(--soft)}
+.tier{font:600 10.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:6px;border:1px solid currentColor;margin-right:6px}
+.tier.C{color:var(--hot)}.tier.H{color:#d9822b}.tier.M,.tier.L{color:var(--soft)}
+.case .acts{grid-row:1/3;grid-column:2;display:flex;gap:6px}
+.case button{font:600 13px var(--sans);border-radius:10px;border:1.5px solid var(--rule);background:transparent;color:var(--ink);padding:0 10px;min-height:40px;cursor:pointer}
+.case button:hover{border-color:var(--ink)}
+.case button.block:hover{border-color:var(--hot);color:var(--hot)}
+.case.done{grid-template-columns:1fr}
+.case .verdict{font-size:13.5px;font-weight:600}
+.verdict.good{color:var(--ok)}.verdict.bad{color:var(--hot)}
+.score{font-size:13px;color:var(--soft);margin-top:auto}
+.score b{color:var(--ink)}
+.loopfoot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--rule)}
+.stat{padding:14px 22px;border-right:1px solid var(--rule)}
+.stat:last-child{border-right:0}
+.stat .n{font-family:var(--serif);font-size:30px;font-weight:500;letter-spacing:-.02em;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat .l{font-size:13px;color:var(--soft)}
+.loopnote{padding:12px 22px 16px;font-size:13.5px;color:var(--soft);border-top:1px solid var(--rule)}
+.loopnote a{color:var(--hot);font-weight:600}
+@media(max-width:900px){.loopbody{grid-template-columns:minmax(0,1fr)}.stage{border-right:0;border-bottom:1px solid var(--rule);height:280px}.qlist{min-height:0}}
+@media(max-width:440px){.case{grid-template-columns:minmax(0,1fr)}.case .acts{grid-row:auto;grid-column:1}.case .acts button{flex:1}}
+@media(max-width:560px){.loopfoot{grid-template-columns:minmax(0,1fr)}.stat{border-right:0;border-bottom:1px solid var(--rule)}.stat:last-child{border-bottom:0}.loophead{padding:16px}}
+
+/* proof strip */
+.proof{margin-top:clamp(36px,5vw,64px);border-top:1px solid var(--ink);border-bottom:1px solid var(--rule);display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.proof>div{padding:22px 18px 22px 0}
+.proof>div+div{padding-left:18px;border-left:1px solid var(--rule)}
+.proof .n{font-family:var(--serif);font-size:clamp(28px,3.3vw,46px);white-space:nowrap;font-weight:400;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.proof .l{font-size:13.5px;color:var(--soft);margin-top:8px;line-height:1.45}
+@media(max-width:900px){.proof{grid-template-columns:repeat(2,minmax(0,1fr))}.proof>div{padding:18px 14px 18px 0;border-left:0!important}.proof>div:nth-child(2n){padding-left:14px;border-left:1px solid var(--rule)!important}.proof>div:nth-child(n+3){border-top:1px solid var(--rule)}.proof>div:last-child{grid-column:1/-1;padding-left:0;border-left:0!important}.proof>div:nth-child(odd){padding-left:0}}
+
+/* sections */
+section{padding:clamp(72px,10vw,140px) 0 0}
+.eyebrow{display:flex;align-items:center;gap:12px;color:var(--soft);margin-bottom:18px}
+.eyebrow::before{content:"";width:28px;height:1.5px;background:var(--hot)}
+h2.title{font-family:var(--serif);font-weight:380;font-size:clamp(36px,5.4vw,72px);line-height:1.02;letter-spacing:-.03em;margin:0 0 clamp(32px,4vw,56px);max-width:18ch}
+.sectsub{font-size:clamp(17px,1.5vw,19px);color:var(--soft);margin:-24px 0 clamp(40px,5vw,64px);max-width:60ch}
+
+/* principles */
+.princ{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.pc{border-top:1.5px solid var(--ink);padding-top:20px}
+.pc .num{font-family:var(--mono);font-size:13px;color:var(--hot)}
+.pc h3{font-family:var(--serif);font-weight:500;font-size:26px;line-height:1.15;letter-spacing:-.015em;margin:10px 0 12px}
+.pc p{margin:0;color:var(--soft)}
+.pc p b{color:var(--ink);font-weight:600}
+@media(max-width:820px){.princ{grid-template-columns:minmax(0,1fr);gap:32px}}
+
+/* case studies */
+.cases{display:flex;flex-direction:column;gap:clamp(72px,9vw,128px)}
+.cs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px clamp(32px,5vw,72px);align-items:center}
+.cs:nth-child(even) .cs-media{order:2}
+.cs-idx{font-size:14px;font-weight:600;color:var(--hot);margin-bottom:10px}
+.cs-idx .big{font-family:var(--serif);font-size:15px;color:var(--hot);font-weight:600}
+.cs h3{font-family:var(--serif);font-weight:450;font-size:clamp(32px,3.8vw,50px);letter-spacing:-.03em;line-height:1.02;margin:0 0 10px}
+.cs .hook{font-size:clamp(17px,1.5vw,19px);color:var(--soft);margin:0 0 20px;line-height:1.5}
+.cs p{margin:0 0 14px}
+.facts{list-style:none;margin:18px 0 0;padding:0;border-top:1px solid var(--rule)}
+.facts li{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.facts li span:first-child{font-size:13.5px;font-weight:600;color:var(--soft);padding-top:1px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.chip{font-size:12.5px;padding:4px 11px;border-radius:999px;border:1px solid var(--rule);color:var(--soft);background:var(--card)}
+.cs-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.cs-links a{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:15px;text-decoration:none;padding:10px 16px;border-radius:999px;border:1.5px solid var(--ink);min-height:44px;transition:background .2s,color .2s,transform .2s}
+.cs-links a:hover{transform:translateY(-2px)}
+.cs-links a.pri{background:var(--hot);border-color:var(--hot);color:#fff}
+.cs-links a.pri:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.arrow{transition:transform .2s}
+a:hover .arrow{transform:translate(2px,-2px)}
+@media(max-width:900px){.cs{grid-template-columns:minmax(0,1fr)}.cs:nth-child(even) .cs-media{order:0}}
+
+.frame{border-radius:16px;overflow:hidden;border:1px solid var(--rule);background:var(--card);box-shadow:var(--shadow);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.frame:hover{transform:translateY(-3px)}
+.bar{display:flex;align-items:center;gap:6px;padding:10px 14px;border-bottom:1px solid var(--rule);background:var(--bg)}
+.bar i{width:10px;height:10px;border-radius:50%;background:var(--rule)}
+.bar i:first-child{background:var(--hot)}
+.bar span{margin-left:10px;font-family:var(--mono);font-size:11.5px;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.frame img{width:100%;height:auto;aspect-ratio:var(--ar,16/9);object-fit:cover;object-position:top left}
+.media-stack{position:relative}
+.panel{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:18px 20px;box-shadow:var(--shadow)}
+.media-stack .panel{position:relative;margin:-48px 0 0 auto;width:min(88%,430px);z-index:2}
+.panel .ptitle{font-size:13px;font-weight:600;margin-bottom:12px;display:flex;justify-content:space-between;gap:10px}
+.panel .ptitle span{color:var(--faint);font-weight:500}
+.mult{display:grid;grid-template-columns:5.6em minmax(0,1fr) 3.6em;gap:10px;align-items:center;font-size:13px;margin:8px 0}
+.mult .track{height:10px;background:var(--bg);border-radius:6px;overflow:hidden;border:1px solid var(--rule)}
+.mult .fill{height:100%;width:0;background:var(--hot);border-radius:6px;transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+.in .mult .fill{width:var(--w)}
+.mult b{font-family:var(--serif);font-size:17px;text-align:right}
+.mult small{display:block;color:var(--faint);font-size:11.5px}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.kpi{background:var(--bg);border-radius:12px;padding:12px 14px;border:1px solid var(--rule)}
+.kpi .n{font-family:var(--serif);font-size:28px;font-weight:500;letter-spacing:-.02em;line-height:1.05}
+.kpi .l{font-size:12.5px;color:var(--soft);line-height:1.35;margin-top:4px}
+.aqchart{width:100%;height:auto;display:block}
+.aqchart text{font-family:var(--sans);fill:var(--soft);font-size:12px}
+.aqchart .val{font-family:var(--serif);fill:var(--ink);font-size:20px;font-weight:600}
+.aqchart rect.b{fill:var(--rule);transform-box:fill-box;transform-origin:bottom;transform:scaleY(0);transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.aqchart rect.b.h{fill:var(--hot)}
+.in .aqchart rect.b{transform:scaleY(1)}
+
+/* more work */
+.more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(72px,8vw,110px)}
+.mw{position:relative;display:flex;flex-direction:column;gap:8px;padding:22px;border:1px solid var(--rule);border-radius:18px;background:var(--card);text-decoration:none;transition:transform .25s,border-color .25s,box-shadow .25s}
+a.mw:hover{transform:translateY(-4px);border-color:var(--ink);box-shadow:var(--shadow)}
+.mw .k{display:flex;justify-content:space-between;align-items:center;color:var(--faint)}
+.mw h4{font-family:var(--serif);font-weight:500;font-size:23px;letter-spacing:-.015em;line-height:1.15;margin:4px 0 0}
+.mw p{margin:0;color:var(--soft);font-size:14.5px;line-height:1.55}
+.mw .go{margin-top:auto;padding-top:10px;font-weight:600;font-size:14px;color:var(--hot)}
+.badge{font:600 12px var(--sans);padding:3px 8px;border-radius:6px;background:var(--hot-soft);color:var(--hot)}
+.badge.wip{background:transparent;border:1px dashed var(--hot)}
+@media(max-width:900px){.more{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.more{grid-template-columns:minmax(0,1fr)}}
+
+/* experience */
+.tl{position:relative;border-top:1.5px solid var(--ink)}
+.job{display:grid;grid-template-columns:11em minmax(0,1fr) minmax(0,15em);gap:12px 40px;padding:32px 0;border-bottom:1px solid var(--rule)}
+.job .when{font-size:14.5px;font-weight:600;color:var(--soft);padding-top:8px}
+.job h3{font-family:var(--serif);font-weight:500;font-size:clamp(24px,2.6vw,32px);letter-spacing:-.02em;line-height:1.1;margin:0}
+.job .org{color:var(--hot);font-weight:600;margin:6px 0 14px;font-size:15px}
+.job ul{margin:0;padding:0;list-style:none}
+.job li{position:relative;padding-left:22px;margin-bottom:9px}
+.job li::before{content:"";position:absolute;left:2px;top:.72em;width:8px;height:8px;border-radius:50%;border:1.5px solid var(--faint)}
+.job li.star::before{background:var(--hot);border-color:var(--hot)}
+.job .chips{margin-top:8px;align-content:start}
+@media(max-width:900px){.job{grid-template-columns:minmax(0,1fr)}.job .when{padding-top:0}}
+
+/* skills / edu */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px clamp(32px,5vw,80px)}
+.skillset{display:flex;flex-direction:column;gap:22px}
+.skillset h4{margin:0 0 10px;font-size:13px}
+.skillset .chips{margin:0}
+.skillset .chip{font-size:14px;padding:6px 13px;color:var(--ink)}
+.edu{border-top:1.5px solid var(--ink)}
+.ed{padding:20px 0;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px}
+.ed h4{font-family:var(--serif);font-weight:500;font-size:22px;letter-spacing:-.01em;margin:0;line-height:1.2}
+.ed .yr{font-size:13.5px;color:var(--soft);padding-top:5px;white-space:nowrap}
+.ed p{margin:0;color:var(--soft);font-size:15px;grid-column:1/-1}
+.ed .grade{display:inline-block;margin-top:6px;font-weight:600;color:var(--ink);background:var(--hot-soft);padding:2px 10px;border-radius:6px;font-size:13.5px}
+.h3s{font-family:var(--serif);font-weight:450;font-size:clamp(28px,3vw,38px);letter-spacing:-.02em;margin:0 0 22px}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+
+/* off keyboard */
+.off{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.ok{padding:24px 22px;border-radius:20px;background:var(--card);border:1px solid var(--rule);display:flex;flex-direction:column;gap:10px;transition:transform .3s}
+.ok .ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--bg);border:1px solid var(--rule)}
+.ok h4{font-family:var(--serif);font-weight:500;font-size:21px;margin:4px 0 0;letter-spacing:-.01em;line-height:1.2}
+.ok p{margin:0;font-size:14.5px;color:var(--soft)}
+@media(max-width:960px){.off{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.off{grid-template-columns:minmax(0,1fr)}}
+
+/* contact */
+.contact{margin-top:clamp(72px,10vw,140px);background:var(--ink);color:var(--bg);padding:clamp(64px,9vw,120px) 0 36px;position:relative;overflow:hidden}
+.contact .eyebrow{color:color-mix(in srgb,var(--bg) 65%,var(--ink))}
+.contact h2{font-family:var(--serif);font-weight:350;font-size:clamp(42px,7.4vw,104px);line-height:1;letter-spacing:-.035em;margin:0;max-width:14ch}
+.contact h2 em{color:var(--hot);font-style:normal}
+.contact p.sub{font-size:18px;max-width:56ch;color:color-mix(in srgb,var(--bg) 78%,var(--ink));margin:24px 0 32px}
+.mailrow{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.mailbig{font-family:var(--serif);font-size:clamp(22px,3.4vw,40px);text-decoration:none;border-bottom:2px solid var(--hot);overflow-wrap:anywhere;line-height:1.2}
+.mailbig:hover{color:var(--hot)}
+.copy{display:inline-flex;align-items:center;gap:6px;border:1.5px solid color-mix(in srgb,var(--bg) 40%,var(--ink));color:var(--bg);background:transparent;border-radius:999px;padding:0 16px;min-height:44px;font:600 14px var(--sans);cursor:pointer}
+.copy:hover{border-color:var(--hot)}
+.contact .btns{margin-top:28px}
+.contact .btn{border-color:color-mix(in srgb,var(--bg) 40%,var(--ink));color:var(--bg)}
+.contact .btn:hover{border-color:var(--hot)}
+.contact .btn.main{background:var(--hot);border-color:var(--hot);color:#fff}
+.contact .btn.main:hover{background:var(--bg);color:var(--ink);border-color:var(--bg)}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:clamp(64px,8vw,110px);padding-top:22px;border-top:1px solid color-mix(in srgb,var(--bg) 18%,var(--ink));font-size:13.5px;color:color-mix(in srgb,var(--bg) 60%,var(--ink))}
+.foot a{color:inherit}
+.bigdots{position:absolute;right:-60px;top:40px;width:420px;height:420px;opacity:.9;pointer-events:none}
+@media(max-width:760px){.bigdots{width:260px;height:260px;right:-90px;top:10px;opacity:.5}}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rv{opacity:1;transform:none;transition:none}
+  h1 .w{animation:none;opacity:1;transform:none}
+  .underline path{animation:none;stroke-dashoffset:0}
+  .pulse{animation:none}
+  .mult .fill{transition:none}.aqchart rect.b{transition:none}
+  .frame,.frame:hover,.ok:hover,.btn:hover,a.mw:hover{transform:none}
+}
+@media print{nav,.loop,.bigdots,body::before{display:none}.rv{opacity:1;transform:none}.contact{background:none;color:#000}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<nav id="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="mark" href="#top" aria-label="Dhwani Kariya, back to top">
+      <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="currentColor"/><circle cx="22" cy="38" r="7" fill="var(--bg)"/><circle cx="44" cy="22" r="9" fill="var(--hot)"/></svg>
+      Dhwani Kariya
+    </a>
+    <ul>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#about">About</a></li>
+    </ul>
+    <button class="iconbtn" id="theme" type="button" aria-label="Switch colour theme">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+    <a class="navcta" href="Dhwani-Kariya-CV.pdf" download><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>CV</span></a>
+  </div>
+</nav>
+
+<main id="main">
+<header class="hero" id="top">
+  <div class="wrap">
+    <h1 aria-label="I build AI that knows when to hand it to a human.">
+      <span class="w" style="animation-delay:.05s">I</span> <span class="w" style="animation-delay:.12s">build</span> <span class="w" style="animation-delay:.19s">AI</span> <span class="w" style="animation-delay:.26s">that</span> <span class="w" style="animation-delay:.33s">knows</span> <span class="w" style="animation-delay:.4s">when</span> <span class="w" style="animation-delay:.47s">to</span>
+      <em><span class="w" style="animation-delay:.6s">hand</span> <span class="w" style="animation-delay:.67s">it</span> <span class="w" style="animation-delay:.74s">to</span> <span class="w" style="animation-delay:.81s">a</span> <span class="w" style="animation-delay:.88s">human.</span></em>
+    </h1>
+    <p class="role"><b>AI engineer</b> · Based in Dublin, Stamp 1G (full right to work in Ireland) · Open to roles in Ireland and India</p>
+    <div class="herogrid">
+      <p class="lede">I'm a builder who is most useful in the gap between engineering and the people using what gets built. I spent two years at <b>SAP Labs India</b>, where a GenAI tool I built is still in production. I have an <b>MSc in AI for Business with First Class Honours</b> and a thesis on human-in-the-loop AI, and I co-founded a home-care startup. I also do data analysis and test automation.</p>
+      <div>
+        <div class="btns">
+          <a class="btn main" href="Dhwani-Kariya-CV.pdf" download>Download CV <span aria-hidden="true">↓</span></a>
+          <a class="btn" href="mailto:dhwanikariya19@gmail.com">Email me</a>
+        </div>
+        <div class="meta">
+          <a href="https://www.linkedin.com/in/dhwani-kariya-720350175" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/DhwaniKariya" target="_blank" rel="noopener">GitHub ↗</a><a href="#work">Projects ↓</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="proof rv" aria-label="Highlights">
+      <div><div class="n" data-count="60" data-suf="%">60%</div><div class="l">less manual effort from my GenAI tool at SAP Labs, still in production</div></div>
+      <div><div class="n">4.6–6.6×</div><div class="l">more critical-risk fraud cases sent to human review, across three datasets (MSc thesis)</div></div>
+      <div><div class="n">26 weeks</div><div class="l">of real rotas I replayed to test my rota tool before trusting it</div></div>
+      <div><div class="n" data-count="3143">3,143</div><div class="l">US counties in my analysis of bias in air-quality monitoring</div></div>
+      <div><div class="n">1:1</div><div class="l">First Class Honours, MSc AI for Business (73.5%)</div></div>
+    </div>
+
+    <!-- The playable thesis -->
+    <div class="loop rv" id="loop">
+      <div class="loophead">
+        <h2>Try it: you're the human in the loop</h2>
+        <div class="seg" role="group" aria-label="Deferral policy">
+          <button type="button" data-mode="std" aria-pressed="false">Standard</button>
+          <button type="button" data-mode="risk" aria-pressed="true">Risk-sensitive</button>
+        </div>
+      </div>
+      <div class="loopbody">
+        <div class="stage" id="stage">
+          <canvas id="cv" role="img" aria-label="Animated simulation: payments flow into a model. Most are decided automatically. Uncertain, high-value ones are sent to you for review."></canvas>
+        </div>
+        <aside class="queue" aria-label="Your review queue">
+          <h3>Your review queue <span class="qcount" id="qc">0</span></h3>
+          <div class="qlist" id="ql" aria-live="polite"><div class="qempty">Waiting for a case the model isn't sure about…</div></div>
+          <div class="score" id="score">Block or approve each case. The model's guess is shown, but you decide.</div>
+        </aside>
+      </div>
+      <div class="loopfoot">
+        <div class="stat"><div class="n" id="sAuto">0</div><div class="l">decided by the model</div></div>
+        <div class="stat"><div class="n hot" id="sHum">0</div><div class="l">sent to a human</div></div>
+        <div class="stat"><div class="n" id="sCrit">–</div><div class="l">of critical (€1,500+) cases reach a human</div></div>
+      </div>
+      <p class="loopnote">Switch policies and watch the numbers. A standard policy treats a €5 mistake like a €5,000 one. The risk-sensitive one weighs what's at stake: it sends <b>fewer</b> cases to people overall, but <b>far more</b> of the critical ones. That one change is my thesis. This is a toy simulation; <a href="https://dhwanikariya.github.io/tiersense-l2d-fraud-console/" target="_blank" rel="noopener">the real trained models run here ↗</a></p>
+    </div>
+
+  </div>
+</header>
+
+<section id="work">
+  <div class="wrap">
+    <h2 class="title rv">Projects</h2>
+    <p class="sectsub rv">What I built, and how I checked that it works.</p>
+
+    <div class="cases">
+      <!-- TierSense -->
+      <article class="cs">
+        <div class="cs-media rv">
+          <div class="media-stack">
+            <div class="frame" style="--tilt:-1.2deg;--ar:1400/820"><div class="bar"><i></i><i></i><i></i><span>dhwanikariya.github.io/tiersense-l2d-fraud-console</span></div>
+              <img src="assets/tiersense.webp" width="1400" height="820" alt="The TierSense console comparing standard and risk-sensitive deferral across three fraud datasets" loading="lazy" decoding="async"></div>
+            <div class="panel">
+              <div class="ptitle">Critical-tier cases sent to a human <span>Standard → risk-sensitive</span></div>
+              <div class="mult" style="--w:69.7%"><div>ULB<small>0.21→0.96%</small></div><div class="track"><div class="fill"></div></div><b>4.6×</b></div>
+              <div class="mult" style="--w:100%"><div>IEEE-CIS<small>10.7→70.6%</small></div><div class="track"><div class="fill"></div></div><b>6.6×</b></div>
+              <div class="mult" style="--w:85.6%"><div>PaySim<small>0.68→3.84%</small></div><div class="track"><div class="fill"></div></div><b>5.65×</b></div>
+            </div>
+          </div>
+        </div>
+        <div class="rv">
+          <div class="cs-idx">MSc thesis · 2026</div>
+          <h3>TierSense</h3>
+          <p class="hook">A fraud model that hands more of the costly cases to a person, and fewer of the trivial ones.</p>
+          <p>Learning-to-Defer models learn when to decide and when to pass a case to a human expert. Standard formulations charge the same cost for deferring a €5 payment as a €500,000 one. That doesn't match Article 14 of the EU AI Act, which asks for oversight in proportion to risk.</p>
+          <p>I replaced that flat cost with one weighted by a four-tier risk matrix. Same architecture, one term changed in the loss. On IEEE-CIS the standard model deferred <em>more</em> low-risk cases than critical ones. The risk-sensitive version fixed the order.</p>
+          <ul class="facts">
+            <li><span>Tested on</span><span>3 public fraud datasets, with multi-seed runs and stress tests</span></li>
+            <li><span>Built with</span><span>PyTorch, XGBoost baseline, a static demo that runs the trained models in plain JS in the browser</span></li>
+          </ul>
+          <div class="cs-links">
+            <a class="pri" href="https://dhwanikariya.github.io/tiersense-l2d-fraud-console/" target="_blank" rel="noopener">Live demo <span class="arrow">↗</span></a>
+            <a href="https://github.com/DhwaniKariya/tiersense-l2d-fraud-console" target="_blank" rel="noopener">Code, thesis &amp; results <span class="arrow">↗</span></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Rota -->
+      <article class="cs">
+        <div class="cs-media rv">
+          <div class="media-stack">
+            <div class="frame" style="--tilt:1deg;--ar:1400/718"><div class="bar"><i></i><i></i><i></i><span>rota portal · fictional demo crew</span></div>
+              <img src="assets/rota.webp" width="1400" height="718" alt="The rota scheduler showing a drafted week with live coverage checks for each day" loading="lazy" decoding="async"></div>
+            <div class="panel">
+              <div class="ptitle">Replaying 26 past weeks <span>drafts vs. her real rotas</span></div>
+              <div class="kpis">
+                <div class="kpi"><div class="n">0</div><div class="l">hard-rule breaks in any drafted week</div></div>
+                <div class="kpi"><div class="n">2 in 3</div><div class="l">shift choices matched the manager's own</div></div>
+                <div class="kpi"><div class="n">0.1s</div><div class="l">to draft a full week</div></div>
+                <div class="kpi"><div class="n">0</div><div class="l">gaps in manager cover</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="rv">
+          <div class="cs-idx">From my part-time job · 2026</div>
+          <h3>Boojum Rota Portal</h3>
+          <p class="hook">A manager's weekly spreadsheet job, turned into a tool she can check and adjust.</p>
+          <p>Working front of house at Boojum in Dublin, I watched the manager build the weekly rota for about 28 people by hand. She read a paper request book and kept a dozen rules in her head: contracted hours, student-visa hour caps, rest between a late close and an early open, and fair Sunday and bank-holiday shifts.</p>
+          <p>I wrote her rules down and built a tool that drafts the whole week, reads requests written in plain English, and exports the exact Excel layout payroll already uses. It's a single file in the browser, and staff data never leaves her laptop. She still makes the final call.</p>
+          <div class="chips"><span class="chip">TypeScript</span><span class="chip">Constraint scheduling</span><span class="chip">Plain-English parsing</span><span class="chip">Local-first</span></div>
+          <div class="cs-links">
+            <a class="pri" href="https://github.com/DhwaniKariya/restaurant-rota-scheduler" target="_blank" rel="noopener">Screenshots and results <span class="arrow">↗</span></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Air quality -->
+      <article class="cs">
+        <div class="cs-media rv">
+          <div class="panel" style="padding:24px 24px 18px">
+            <div class="ptitle">US counties with an active air-quality monitor <span>by income quarter</span></div>
+            <div class="aqbar" style="--w:15.1%"><div>Lowest-income quarter</div><div class="track"><div class="fill"></div></div><b>15.1%</b></div>
+            <div class="aqbar hi" style="--w:54.5%"><div>Highest-income quarter</div><div class="track"><div class="fill"></div></div><b>54.5%</b></div>
+            <p style="margin:12px 0 0;font-size:13px;color:var(--faint)">The gap holds after controlling for population size.</p>
+          </div>
+        </div>
+        <div class="rv">
+          <div class="cs-idx">Independent research · 2026</div>
+          <h3>Whose air is being watched?</h3>
+          <p class="hook">The ground truth behind air-quality AI has blind spots, and they follow income.</p>
+          <p>I merged four public EPA and Census datasets across all 3,143 US counties. Two thirds of counties have no active air-quality monitor, and richer counties are far more likely to have one. A logistic regression showed that income and poverty still matter after controlling for population, so monitors don't simply go where the people are.</p>
+          <p>Then I tested whether the gap breaks a model. A Random Forest trained only on lower-poverty counties did worse on higher-poverty counties it hadn't seen, and two standard fixes, reweighting and oversampling, only closed part of the gap.</p>
+          <div class="chips"><span class="chip">Python</span><span class="chip">pandas</span><span class="chip">scikit-learn</span><span class="chip">Random Forest</span><span class="chip">Logistic regression</span><span class="chip">Bias testing</span></div>
+          <div class="cs-links">
+            <a class="pri" href="https://dhwanikariya.github.io/air-quality-monitoring-bias/" target="_blank" rel="noopener">Read the data story <span class="arrow">↗</span></a>
+            <a href="https://github.com/DhwaniKariya/air-quality-monitoring-bias" target="_blank" rel="noopener">Analysis code <span class="arrow">↗</span></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- TerraTrace -->
+      <article class="cs">
+        <div class="cs-media rv">
+          <div class="frame" style="--tilt:-.8deg;--ar:1400/788"><div class="bar"><i></i><i></i><i></i><span>dhwanikariya.github.io/terratrace-methane-monitoring</span></div>
+            <img src="assets/terratrace.webp" width="1400" height="788" alt="TerraTrace map view showing methane leak events off the Azerbaijan coast, filterable by severity" loading="lazy" decoding="async"></div>
+        </div>
+        <div class="rv">
+          <div class="cs-idx">Erasmus+ product sprint, Toulouse · 2026</div>
+          <h3>TerraTrace</h3>
+          <p class="hook">From client-style requirements to an eight-module React dashboard in one week.</p>
+          <p>Methane leaks from oil and gas sites often go unnoticed, or are found too late to act on. In a week-long product sprint, our international team designed a dashboard that turns free satellite imagery into facility-level leak alerts, forecasts, operator decisions, verification and a carbon-credit exchange.</p>
+          <ul class="facts">
+            <li><span>Scope</span><span>Data pipeline, map, overview, forecast, decisions, verification, network, carbon exchange</span></li>
+            <li><span>Note</span><span>Realistic mock data, built to show the product concept and user flow</span></li>
+          </ul>
+          <div class="cs-links">
+            <a class="pri" href="https://dhwanikariya.github.io/terratrace-methane-monitoring/" target="_blank" rel="noopener">Click through it <span class="arrow">↗</span></a>
+            <a href="https://github.com/DhwaniKariya/terratrace-methane-monitoring" target="_blank" rel="noopener">Code <span class="arrow">↗</span></a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="more">
+      <a class="mw rv" href="https://github.com/DhwaniKariya/llm-reliability-leaderboard" target="_blank" rel="noopener">
+        <div class="k"><span class="mono">Research</span><span class="badge wip">In progress</span></div>
+        <h4>LLM Reliability Leaderboard</h4>
+        <p>How far can Claude, GPT and Gemini be trusted on health questions? 120 hand-checked questions across six categories, each traced to a CDC, NIH or Mayo Clinic source. Dataset done, model responses being collected and blinded; scoring comes next.</p>
+        <span class="go">Follow along ↗</span>
+      </a>
+      <a class="mw rv" href="https://dhwanikariya.github.io/supamatesai/" target="_blank" rel="noopener">
+        <div class="k"><span class="mono">Product concept</span><span class="badge">Live</span></div>
+        <h4>SupaMates AI</h4>
+        <p>A loyalty programme concept for Supermac's: a quiz that sorts customers into segments, feeding a tiered rewards dashboard. MSc coursework, not affiliated with Supermac's.</p>
+        <span class="go">Try the demo ↗</span>
+      </a>
+      <a class="mw rv" href="https://dhwanikariya.github.io/manifesto-sustainable-ai/" target="_blank" rel="noopener">
+        <div class="k"><span class="mono">Erasmus+ · Toulouse</span><span class="badge">Live</span></div>
+        <h4>Manifesto for Sustainable AI</h4>
+        <p>Six stakeholder groups, from engineers and data centres to EU regulators, debated what sustainable AI should require. The result was one agreed manifesto, presented here as a site.</p>
+        <span class="go">Read it ↗</span>
+      </a>
+      <div class="mw rv">
+        <div class="k"><span class="mono">B.Tech · Govt of India funded</span></div>
+        <h4>Smart Canal Gate Control</h4>
+        <p>Sensors, a microcontroller and a control GUI for canal gates, with under 5% error and a 2-second response. I led the team and presented it at the 66th IETE Convention.</p>
+      </div>
+      <a class="mw rv" href="https://github.com/DhwaniKariya/beyond-likes-and-shares-textual-dna-of-viral-posts" target="_blank" rel="noopener">
+        <div class="k"><span class="mono">Text analytics</span></div>
+        <h4>The Textual DNA of Viral Posts</h4>
+        <p>What do viral posts have in common in their wording? Text analysis in Python, Jupyter and RapidMiner.</p>
+        <span class="go">Notebooks ↗</span>
+      </a>
+      <a class="mw rv" href="https://github.com/DhwaniKariya/API_tester_lite" target="_blank" rel="noopener">
+        <div class="k"><span class="mono">Dev tool</span></div>
+        <h4>API Tester Lite</h4>
+        <p>A small Python command-line tool for testing REST APIs, the kind of thing I wished I had during test cycles at SAP.</p>
+        <span class="go">Code ↗</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <h2 class="title rv">Experience</h2>
+    <div class="tl">
+      <article class="job rv">
+        <div class="when">2025 to now</div>
+        <div>
+          <h3>Co-Founder &amp; Data Product Lead</h3>
+          <div class="org">MedTrix · AI home-care startup · CitiUpstart Accelerator</div>
+          <ul>
+            <li class="star">Took the idea from first conversations, through the accelerator, to a final Dragon's Den pitch in front of judges.</li>
+            <li>Ran customer discovery myself: surveyed carers and interviewed home-care professionals and nurses about how their days actually go.</li>
+            <li>Researched the market and competitors, shaped the pitch strategy and managed relationships with outside stakeholders.</li>
+          </ul>
+        </div>
+        <div class="chips"><span class="chip">Customer discovery</span><span class="chip">Pitching</span><span class="chip">Market research</span></div>
+      </article>
+      <article class="job rv">
+        <div class="when">2023 to 2025</div>
+        <div>
+          <h3>Test Engineer</h3>
+          <div class="org">SAP Labs India · Enterprise integration software, Pune</div>
+          <ul>
+            <li class="star">Spotted a manual step slowing the team and built a GenAI tool in Python on a direct LLM API integration. The team adopted it, it cut manual effort by 60%, and it's still in production.</li>
+            <li>Wrote a generator that read connector schemas and produced test data automatically, removing a manual step from every test cycle.</li>
+            <li>Kept 15 to 30 Selenium scripts running in GitHub Actions, tested REST APIs in Postman, and checked business logic in SQL.</li>
+            <li>Traced production issues to root cause through Linux logs and documented the fixes in JIRA and Confluence.</li>
+          </ul>
+        </div>
+        <div class="chips"><span class="chip">Python</span><span class="chip">LLM APIs</span><span class="chip">Selenium</span><span class="chip">SQL</span><span class="chip">CI/CD</span></div>
+      </article>
+      <article class="job rv">
+        <div class="when">2020 to 2022</div>
+        <div>
+          <h3>Internships</h3>
+          <div class="org">Legrand India · Careerblaze · Deep AI Solutions</div>
+          <ul>
+            <li>Data Analyst Intern at Legrand India (2022): turned market and customer data into reports.</li>
+            <li>Supervised ML models in scikit-learn at Careerblaze (2021, 89% accuracy). Object-detection pipelines in OpenCV at Deep AI Solutions (2020 to 2021).</li>
+          </ul>
+        </div>
+        <div class="chips"><span class="chip">scikit-learn</span><span class="chip">OpenCV</span><span class="chip">Reporting</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap two">
+    <div class="rv">
+      <h3 class="h3s">Skills</h3>
+      <div class="skillset">
+        <div><h4 class="mono">Languages</h4><div class="chips"><span class="chip">Python</span><span class="chip">TypeScript</span><span class="chip">JavaScript</span><span class="chip">SQL</span></div></div>
+        <div><h4 class="mono">AI &amp; data</h4><div class="chips"><span class="chip">PyTorch</span><span class="chip">scikit-learn</span><span class="chip">XGBoost</span><span class="chip">pandas</span><span class="chip">LLM APIs</span><span class="chip">Evaluating AI output</span><span class="chip">Prompt engineering</span><span class="chip">Claude Code</span><span class="chip">Power BI</span><span class="chip">Excel</span></div></div>
+        <div><h4 class="mono">Build &amp; test</h4><div class="chips"><span class="chip">React</span><span class="chip">REST APIs</span><span class="chip">Postman</span><span class="chip">Selenium</span><span class="chip">GitHub Actions</span><span class="chip">Git</span><span class="chip">Linux</span><span class="chip">JIRA</span></div></div>
+        <div><h4 class="mono">People</h4><div class="chips"><span class="chip">Customer discovery</span><span class="chip">Requirements</span><span class="chip">Pitching</span><span class="chip">Stakeholders</span><span class="chip">Agile/Scrum</span></div></div>
+      </div>
+    </div>
+    <div class="rv">
+      <h3 class="h3s">Education</h3>
+      <div class="edu">
+        <div class="ed"><h4>MSc Artificial Intelligence for Business</h4><span class="yr">2025–26</span><p>National College of Ireland, Dublin<br><span class="grade">First Class Honours · 73.5%</span></p></div>
+        <div class="ed"><h4>Erasmus+ Blended Intensive Programme</h4><span class="yr">Jul 2026</span><p>ICAM Toulouse, France, on an Erasmus+ grant</p></div>
+        <div class="ed"><h4>B.Tech Electronics &amp; Telecommunication</h4><span class="yr">2019–23</span><p>Cummins College of Engineering for Women, Pune<br><span class="grade">First Class with Distinction · 8.51 CGPA</span></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <h2 class="title rv">Outside work</h2>
+    <div class="off">
+      <div class="ok rv"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--hot)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><h4>Competitive debating</h4><p>Since school, all the way through my master's. It taught me to hold opinions loosely and listen for the point the other side is actually making.</p></div>
+      <div class="ok rv"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--hot)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></svg></div><h4>Cultural Committee President</h4><p>As President of the Cultural Committee at Cummins: budgets, volunteer teams, and fixing things an hour before they went on stage.</p></div>
+      <div class="ok rv"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--hot)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></div><h4>Fundraised for Bhumi</h4><p>A volunteer-run NGO in India. I met donors and ran events, which turned out to be good practice for pitching.</p></div>
+      <div class="ok rv"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--hot)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg></div><h4>Trekking, chess &amp; cooking</h4><p>Also badminton and puzzles. Anything with a hill to climb or a problem to work out.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="contact" id="contact">
+  <svg class="bigdots" viewBox="0 0 400 400" aria-hidden="true">
+    <g fill="var(--bg)" opacity=".14"><circle cx="60" cy="300" r="8"/><circle cx="110" cy="290" r="6"/><circle cx="150" cy="310" r="7"/><circle cx="200" cy="296" r="5"/><circle cx="250" cy="304" r="7"/><circle cx="300" cy="298" r="6"/><circle cx="350" cy="302" r="8"/></g>
+    <path d="M200 300 C 260 300, 280 160, 320 120" stroke="var(--hot)" stroke-width="2" stroke-dasharray="4 8" fill="none" opacity=".7"/>
+    <circle cx="320" cy="110" r="22" fill="var(--hot)"/>
+  </svg>
+  <div class="wrap" style="position:relative">
+    <h2>Get in touch</h2>
+    <p class="sub">I'm looking for AI engineering, forward deployed and AI product roles, and I also do data analytics and QA. I'm based in Dublin on Stamp 1G and open to roles in Ireland and India. Email is the quickest way to reach me.</p>
+    <div class="mailrow">
+      <a class="mailbig" href="mailto:dhwanikariya19@gmail.com">dhwanikariya19@gmail.com</a>
+      <button class="copy" id="copy" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Copy</span></button>
+    </div>
+    <div class="btns">
+      <a class="btn main" href="Dhwani-Kariya-CV.pdf" download>Download CV <span aria-hidden="true">↓</span></a>
+      <a class="btn" href="https://www.linkedin.com/in/dhwani-kariya-720350175" target="_blank" rel="noopener">LinkedIn <span class="arrow">↗</span></a>
+      <a class="btn" href="https://github.com/DhwaniKariya" target="_blank" rel="noopener">GitHub <span class="arrow">↗</span></a>
+    </div>
+    <div class="foot"><span>© 2026 Dhwani Kariya · Dublin, Ireland</span><span>Last updated December 2026</span></div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const root = document.documentElement;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const store = { get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch(e){} } };
+
+  /* theme */
+  const saved = store.get('dk-theme');
+  if (saved) root.dataset.theme = saved;
+  const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  document.getElementById('theme').addEventListener('click', () => {
+    root.dataset.theme = isDark() ? 'light' : 'dark';
+    store.set('dk-theme', root.dataset.theme);
+    readColors();
+  });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => readColors());
+
+  /* nav border */
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('scrolled', scrollY > 10);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  /* reveal + counters */
+  const fmt = (v, dec) => dec ? v.toFixed(dec) : Math.round(v).toLocaleString('en-IE');
+  const countUp = el => {
+    const end = parseFloat(el.dataset.count), dec = +el.dataset.dec || 0, pre = el.dataset.pre || '', suf = el.dataset.suf || '';
+    if (reduce) return;
+    const t0 = performance.now(), dur = 1400;
+    const step = now => { const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = pre + fmt(end * e, dec) + suf; if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  };
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in');
+    e.target.querySelectorAll('[data-count]').forEach(countUp);
+    io.unobserve(e.target);
+  }), { threshold: .12, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+  /* copy email */
+  const copyBtn = document.getElementById('copy');
+  copyBtn.addEventListener('click', async () => {
+    const label = copyBtn.querySelector('span');
+    try { await navigator.clipboard.writeText('dhwanikariya19@gmail.com'); label.textContent = 'Copied!'; }
+    catch (e) { label.textContent = 'Press Ctrl+C'; const r = document.createRange(); r.selectNodeContents(document.querySelector('.mailbig')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+    setTimeout(() => label.textContent = 'Copy', 2000);
+  });
+
+  /* ============ the human-in-the-loop simulation ============ */
+  const cv = document.getElementById('cv'), stage = document.getElementById('stage'), ctx = cv.getContext('2d');
+  let C = {};
+  function readColors(){
+    const cs = getComputedStyle(root);
+    C = { ink: cs.getPropertyValue('--ink').trim(), soft: cs.getPropertyValue('--soft').trim(), faint: cs.getPropertyValue('--faint').trim(),
+          rule: cs.getPropertyValue('--rule').trim(), hot: cs.getPropertyValue('--hot').trim(), card: cs.getPropertyValue('--card').trim(), bg: cs.getPropertyValue('--bg').trim() };
+    if (reduce) frame(0);
+  }
+
+  const TIERS = { L:{r:3.4,w:.7,name:'Low'}, M:{r:4.4,w:.95,name:'Medium'}, H:{r:6,w:1.45,name:'High'}, C:{r:8,w:2.7,name:'Critical'} };
+  const TH = .72;
+  let mode = 'risk';
+  const stats = { std:{auto:0,hum:0,crit:0,critH:0}, risk:{auto:0,hum:0,crit:0,critH:0} };
+  let tx = [], W = 0, H = 0, G = null, spawnAcc = 0, seen = 0;
+  const randn = () => { let u = 0, v = 0; while(!u) u = Math.random(); while(!v) v = Math.random(); return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v); };
+
+  function makeTx(){
+    const amt = Math.max(1, Math.exp(4.4 + 1.8*randn()));
+    const tier = amt >= 1500 ? 'C' : amt >= 300 ? 'H' : amt >= 50 ? 'M' : 'L';
+    const fraud = Math.random() < (tier === 'C' ? .22 : tier === 'H' ? .14 : .08);
+    let p = fraud ? .3 + Math.random()*.68 : .02 + Math.random()*.62;
+    if (Math.random() < .55) p = fraud ? .75 + Math.random()*.24 : .02 + Math.random()*.2; // most cases are easy
+    const u = 1 - Math.abs(2*p - 1);
+    return { amt, tier, fraud, p, u, s:0, phase:0, jy:(Math.random()-.5)*14, route:null, speed:.85 + Math.random()*.35 };
+  }
+  function geo(){
+    const r = stage.getBoundingClientRect(); W = r.width; H = r.height;
+    const dpr = Math.min(2, devicePixelRatio || 1);
+    cv.width = Math.round(W*dpr); cv.height = Math.round(H*dpr); ctx.setTransform(dpr,0,0,dpr,0,0);
+    const small = W < 560;
+    G = { small, ly: H*.7, gx: W*.44, gw: small ? 70 : 96, gh: small ? 52 : 64, hx: W*(small ? .8 : .78), hy: H*.24 };
+    G.inLen = G.gx - G.gw/2 + 20;
+    if (reduce) frame(0);
+  }
+  const bez = (p0,p1,p2,p3,t) => { const u = 1-t; return [u*u*u*p0[0]+3*u*u*t*p1[0]+3*u*t*t*p2[0]+t*t*t*p3[0], u*u*u*p0[1]+3*u*u*t*p1[1]+3*u*t*t*p2[1]+t*t*t*p3[1]]; };
+  const upCurve = () => [[G.gx+G.gw/2, G.ly-8],[G.gx+G.gw/2+W*.12, G.ly-8],[G.hx-W*.16, G.hy],[G.hx-34, G.hy]];
+  function pos(t){
+    if (t.phase === 0) return [-20 + t.s*G.inLen, G.ly + t.jy*(1 - t.s*.6)];
+    if (t.route === 'auto') return [G.gx + G.gw/2 + t.s*(W - G.gx + 20), G.ly + t.jy*.4*(1 - t.s) + t.jy*.6*t.s];
+    const c = upCurve(); return bez(c[0],c[1],c[2],c[3],t.s);
+  }
+  function decide(t){
+    const defer = mode === 'risk' ? t.u * TIERS[t.tier].w > TH : t.u > TH;
+    t.route = defer ? 'human' : 'auto';
+    const st = stats[mode];
+    defer ? st.hum++ : st.auto++;
+    if (t.tier === 'C'){ st.crit++; if (defer) st.critH++; }
+    renderStats();
+  }
+  function step(dt){
+    const rate = G.small ? 3.4 : 5;
+    spawnAcc += dt*rate;
+    while (spawnAcc > 1){ spawnAcc--; tx.push(makeTx()); }
+    const v = Math.max(110, W*.16);
+    for (const t of tx){
+      if (t.phase === 0){ t.s += dt*v*t.speed/G.inLen; if (t.s >= 1){ t.phase = 1; t.s = 0; decide(t); } }
+      else if (t.route === 'auto'){ t.s += dt*v*t.speed/(W - G.gx); if (t.s >= 1) t.dead = true; }
+      else { t.s += dt*.75*t.speed; if (t.s >= 1){ t.dead = true; arrive(t); } }
+    }
+    tx = tx.filter(t => !t.dead);
+  }
+  const money = a => '€' + (a >= 100 ? Math.round(a).toLocaleString('en-IE') : a.toFixed(2));
+  function frame(){
+    if (!G) return;
+    ctx.clearRect(0,0,W,H);
+    const c = upCurve();
+    ctx.lineCap = 'round';
+    // lanes
+    ctx.strokeStyle = C.rule; ctx.lineWidth = 24; ctx.globalAlpha = .55;
+    ctx.beginPath(); ctx.moveTo(-20, G.ly); ctx.lineTo(W+20, G.ly); ctx.stroke();
+    ctx.strokeStyle = C.hot; ctx.globalAlpha = .13;
+    ctx.beginPath(); ctx.moveTo(...c[0]); ctx.bezierCurveTo(...c[1], ...c[2], ...c[3]); ctx.stroke();
+    ctx.globalAlpha = 1;
+    // dots
+    for (const t of tx){
+      const [x,y] = pos(t);
+      if (t.phase === 0 && x > G.gx - G.gw/2 - 4) continue;
+      const r = TIERS[t.tier].r;
+      ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI*2);
+      if (t.route === 'human'){ ctx.fillStyle = C.hot; ctx.fill(); }
+      else if (t.phase === 1 && t.p > .5){ ctx.fillStyle = C.ink; ctx.fill(); ctx.strokeStyle = C.card; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(x-r*.5,y-r*.5); ctx.lineTo(x+r*.5,y+r*.5); ctx.moveTo(x+r*.5,y-r*.5); ctx.lineTo(x-r*.5,y+r*.5); ctx.stroke(); }
+      else { ctx.fillStyle = C.ink; ctx.globalAlpha = t.phase ? .8 : .55; ctx.fill(); ctx.globalAlpha = 1; }
+      if (t.tier === 'C' && !G.small && (t.route === 'human' || t.phase === 0)){
+        ctx.font = '600 11px "JetBrains Mono", monospace'; ctx.fillStyle = t.route === 'human' ? C.hot : C.soft; ctx.textAlign = 'center';
+        ctx.fillText(money(t.amt), x, y - r - 6);
+      }
+    }
+    // model box
+    const bx = G.gx - G.gw/2, by = G.ly - G.gh/2;
+    ctx.fillStyle = C.ink; roundRect(bx, by, G.gw, G.gh, 14); ctx.fill();
+    ctx.fillStyle = C.card; ctx.font = '600 14px Inter, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('Model', G.gx, G.ly - 6);
+    ctx.font = '500 10.5px "JetBrains Mono", monospace'; ctx.globalAlpha = .65;
+    ctx.fillText(mode === 'risk' ? 'risk-aware' : 'standard', G.gx, G.ly + 11); ctx.globalAlpha = 1;
+    // human
+    ctx.fillStyle = C.hot; ctx.globalAlpha = .14; ctx.beginPath(); ctx.arc(G.hx, G.hy+8, 36, 0, Math.PI*2); ctx.fill(); ctx.globalAlpha = 1;
+    ctx.beginPath(); ctx.arc(G.hx, G.hy-6, 11, 0, Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(G.hx-20, G.hy+28); ctx.quadraticCurveTo(G.hx-20, G.hy+6, G.hx, G.hy+6); ctx.quadraticCurveTo(G.hx+20, G.hy+6, G.hx+20, G.hy+28); ctx.closePath(); ctx.fill();
+    // labels
+    ctx.textBaseline = 'alphabetic'; ctx.font = '500 13px Inter, sans-serif';
+    ctx.fillStyle = C.soft; ctx.textAlign = 'left'; ctx.fillText(G.small ? 'Payments' : 'Incoming payments', 14, G.ly - 24);
+    ctx.textAlign = 'right'; ctx.fillText(G.small ? 'Auto-decided' : 'Decided automatically', W - 14, G.ly + 36);
+    ctx.fillStyle = C.hot; ctx.font = '700 13px Inter, sans-serif'; ctx.textAlign = 'center'; ctx.fillText('You', G.hx, G.hy + 50);
+  }
+  function roundRect(x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+
+  /* stats */
+  const $ = id => document.getElementById(id);
+  function renderStats(){
+    const st = stats[mode];
+    $('sAuto').textContent = st.auto.toLocaleString('en-IE');
+    $('sHum').textContent = st.hum.toLocaleString('en-IE');
+    $('sCrit').textContent = st.crit >= 3 ? Math.round(100*st.critH/st.crit) + '%' : '…';
+  }
+
+  /* review queue */
+  const ql = $('ql'), qc = $('qc'), score = $('score');
+  let queue = [], reviewed = 0, correct = 0, uid = 0;
+  function arrive(t){
+    if (queue.length >= 3) return; // reviewer is busy; real queues would wait too
+    t.id = ++uid; queue.push(t); renderQueue();
+  }
+  function renderQueue(){
+    qc.textContent = queue.length;
+    if (!queue.length && !ql.querySelector('.case.done')){ ql.innerHTML = '<div class="qempty">Waiting for a case the model isn\'t sure about…</div>'; return; }
+    ql.querySelector('.qempty')?.remove();
+    const have = new Set([...ql.querySelectorAll('.case[data-id]')].map(e => +e.dataset.id));
+    for (const t of queue){
+      if (have.has(t.id)) continue;
+      const el = document.createElement('div'); el.className = 'case'; el.dataset.id = t.id;
+      el.innerHTML = `<div class="amt">${money(t.amt)}</div><div class="acts"><button type="button" class="block" aria-label="Block ${money(t.amt)} payment">Block</button><button type="button" class="appr" aria-label="Approve ${money(t.amt)} payment">Approve</button></div><div class="info"><span class="tier ${t.tier}">${TIERS[t.tier].name}</span>model: ${Math.round(t.p*100)}% fraud</div>`;
+      el.querySelector('.block').onclick = () => judge(t, el, true);
+      el.querySelector(".appr").onclick = () => judge(t, el, false);
+      ql.appendChild(el);
+    }
+  }
+  function judge(t, el, block){
+    const right = block === t.fraud; reviewed++; if (right) correct++;
+    queue = queue.filter(q => q !== t);
+    el.className = 'case done'; el.removeAttribute('data-id');
+    el.innerHTML = `<div class="verdict ${right ? 'good' : 'bad'}">${right ? '✓ Good call.' : '✗ Not quite.'} That ${money(t.amt)} payment was ${t.fraud ? 'fraud' : 'legitimate'}.</div>`;
+    setTimeout(() => { el.remove(); renderQueue(); }, 1800);
+    qc.textContent = queue.length;
+    score.innerHTML = reviewed >= 3
+      ? `<b>${correct}/${reviewed}</b> right. That's the job: the model handled ${stats[mode].auto.toLocaleString('en-IE')} easy cases so you only saw the few worth a person's time. <a href="#contact" style="color:var(--hot);font-weight:600">Let's talk ↘</a>`
+      : `<b>${correct}/${reviewed}</b> right so far. The model only sends you the cases it can't call on its own.`;
+  }
+
+  /* mode toggle */
+  document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
+    mode = b.dataset.mode;
+    document.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    renderStats(); if (reduce) frame();
+  }));
+
+  /* run */
+  readColors(); geo();
+  new ResizeObserver(geo).observe(stage);
+  if (reduce){
+    for (let i = 0; i < 26; i++){ const t = makeTx(); t.phase = i % 2; t.s = Math.random(); if (t.phase) t.route = t.tier === 'C' || t.tier === 'H' ? 'human' : 'auto'; tx.push(t); }
+    frame();
+    // seed the queue so the interaction still works without motion
+    for (let i = 0; i < 3; i++){ let t; do { t = makeTx(); } while (t.tier === 'L'); t.p = .4 + Math.random()*.2; t.id = ++uid; queue.push(t); }
+    renderQueue();
+  } else {
+    let visible = true, last = performance.now();
+    new IntersectionObserver(es => { visible = es[0].isIntersecting; last = performance.now(); }).observe(stage);
+    // warm up so the lane isn't empty on load
+    for (let i = 0; i < 420; i++) step(1/30);
+    const loop = now => { const dt = Math.min(.05, (now - last)/1000); last = now; if (visible && !document.hidden){ step(dt); frame(); } requestAnimationFrame(loop); };
+    requestAnimationFrame(loop);
+  }
+})();
+</script>
+</body>
+</html>
